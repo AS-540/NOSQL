@@ -1,0 +1,67 @@
+//Problema Propuestos (1.1)
+
+>_MONGOSH
+
+use ejercicios
+switched to db ejercicios
+db["clientes"].find()
+db.clientes.insertOne({_id: 1, nombre: 'Alan Alberti', telefono: 1122334455, email: 'alal@hotmail.com'})
+{
+  acknowledged: true,
+  insertedId: 1
+}
+db.clientes.insertOne({_id: 2, nombre: 'Analia Ramal', telefono: 1133225544, email: 'anara@gmail.com'})
+{
+  acknowledged: true,
+  insertedId: 2
+}
+db.clientes.insertOne({_id: 1, nombre: 'Amalia Rolon', telefono: 1133225544, email: 'amro@gmail.com'})
+MongoServerError: E11000 duplicate key error collection: ejercicios.clientes index: _id_ dup key: { _id: 1 }
+db.clientes.find()
+{
+  _id: 1,
+  nombre: 'Alan Alberti',
+  telefono: 1122334455,
+  email: 'alal@hotmail.com'
+}
+{
+  _id: 2,
+  nombre: 'Analia Ramal',
+  telefono: 1133225544,
+  email: 'anara@gmail.com'
+}
+ejercicios>
+
+//Problema propuesto (1.2)
+
+>_MONGOSH
+
+use blog
+switched to db blog
+db["posts"].find()
+db.posts.insertOne({_id: 'com1', descripcion: 'mejora el lenguaje', fecha: '02/02/2002'})
+{
+  acknowledged: true,
+  insertedId: 'com1'
+}
+show dbs
+admin        40.00 KiB
+base1       144.00 KiB
+blog         40.00 KiB
+config      108.00 KiB
+ejercicios   72.00 KiB
+local        96.00 KiB
+test         72.00 KiB
+db.posts.drop()
+true
+use blog
+already on db blog
+db.dropDatabase()
+{ ok: 1, dropped: 'blog' }
+show dbs
+admin        40.00 KiB
+base1       144.00 KiB
+config      108.00 KiB
+ejercicios   72.00 KiB
+local        96.00 KiB
+test         72.00 KiB
